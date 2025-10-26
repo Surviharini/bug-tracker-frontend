@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bug Tracking System</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    
+    <div class="login-container" id="loginScreen">
+        <div class="login-card">
+            <div class="login-header">
+                <div class="login-logo">🐛</div>
+                <h1>Bug Tracking System</h1>
+                <p>Sign in to manage and track bugs</p>
+            </div>
+            <form id="loginForm">
+                <div class="form-group">
+                    <label>Username</label>
+                    <input type="text" id="loginUsername" required placeholder="Enter your username">
+                </div>
+                <div class="form-group">
+                    <label>Password</label>
+                    <input type="password" id="loginPassword" required placeholder="Enter your password">
+                </div>
+                <button type="submit" class="btn-login">Sign In</button>
+            </form>
+            <p class="login-hint">Demo: username: <strong>admin</strong> / password: <strong>admin123</strong></p>
+        </div>
+    </div>
+
+    
+    <div class="app-container" id="appScreen" style="display: none;">
+       
+        <nav class="navbar">
+            <div class="navbar-content">
+                <div class="navbar-left">
+                    <div class="navbar-logo">🐛</div>
+                    <span class="navbar-title">Bug Tracker</span>
+                </div>
+                <div class="navbar-right">
+                    <div class="user-info">
+                        <span class="user-icon">👤</span>
+                        <span class="user-name" id="userName">User</span>
+                    </div>
+                    <button class="btn-logout" onclick="logout()">
+                        <span class="logout-icon">🚪</span>
+                        Logout
+                    </button>
+                </div>
+            </div>
+        </nav>
+
+        <div class="container">
+            <header>
+                <div class="header-top">
+                    <div class="header-title">
+                        <div>
+                            <h1>Bug Tracking Dashboard</h1>
+                            <p class="subtitle">Manage and track software bugs efficiently</p>
+                        </div>
+                    </div>
+                    <button class="btn-primary" onclick="openModal()">➕ Report Bug</button>
+                </div>
+
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <div class="stat-label">Total Bugs</div>
+                        <div class="stat-value total" id="stat-total">0</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-label">Open</div>
+                        <div class="stat-value open" id="stat-open">0</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-label">In Progress</div>
+                        <div class="stat-value progress" id="stat-progress">0</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-label">Resolved</div>
+                        <div class="stat-value resolved" id="stat-resolved">0</div>
+                    </div>
+                </div>
+            </header>
+
+            <div class="filters">
+                <div class="filters-grid">
+                    <div class="search-box">
+                        <input type="text" id="searchInput" placeholder="Search bugs..." oninput="filterBugs()">
+                    </div>
+                    <select id="statusFilter" onchange="filterBugs()">
+                        <option value="all">All Statuses</option>
+                        <option value="open">Open</option>
+                        <option value="in-progress">In Progress</option>
+                        <option value="resolved">Resolved</option>
+                    </select>
+                    <select id="priorityFilter" onchange="filterBugs()">
+                        <option value="all">All Priorities</option>
+                        <option value="low">Low</option>
+                        <option value="medium">Medium</option>
+                        <option value="high">High</option>
+                    </select>
+                </div>
+            </div>
+
+            <div class="bugs-list" id="bugsList"></div>
+        </div>
+    </div>
+
+    
+    <div class="modal" id="bugModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2 id="modalTitle">Report New Bug</h2>
+                <button class="btn-close" onclick="closeModal()">✕</button>
+            </div>
+            <div class="modal-body">
+                <form id="bugForm">
+                    <div class="form-group">
+                        <label>Bug Title *</label>
+                        <input type="text" id="bugTitle" required placeholder="Brief description of the bug">
+                    </div>
+
+                    <div class="form-group">
+                        <label>Description *</label>
+                        <textarea id="bugDescription" required placeholder="Detailed description of the bug..."></textarea>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>Status</label>
+                            <select id="bugStatus">
+                                <option value="open">Open</option>
+                                <option value="in-progress">In Progress</option>
+                                <option value="resolved">Resolved</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label>Priority</label>
+                            <select id="bugPriority">
+                                <option value="low">Low</option>
+                                <option value="medium" selected>Medium</option>
+                                <option value="high">High</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>Assignee</label>
+                            <input type="text" id="bugAssignee" placeholder="Developer name">
+                        </div>
+
+                        <div class="form-group">
+                            <label>Reporter *</label>
+                            <input type="text" id="bugReporter" required placeholder="Your name">
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Tags (comma-separated)</label>
+                        <input type="text" id="bugTags" placeholder="mobile, authentication, performance">
+                    </div>
+
+                    <div class="modal-footer">
+                        <button type="submit" class="btn-submit">Report Bug</button>
+                        <button type="button" class="btn-secondary" onclick="closeModal()">Cancel</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
